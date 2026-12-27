@@ -1,9 +1,16 @@
 package me.weishu.kernelsu.ui.screen.settings
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Calculate
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.weishu.kernelsu.ui.util.CalculatorLauncher
 
@@ -165,7 +172,7 @@ fun SettingPagerMiuix(
                                         Icons.Rounded.Calculate,
                                         modifier = Modifier.padding(end = 6.dp),
                                         contentDescription = "Calculator",
-                                        tint = colorScheme.onBackground
+                                        tint = MaterialTheme.colorScheme.onBackground
                                     )
                                 },
                                 checked = calcInstalled,
