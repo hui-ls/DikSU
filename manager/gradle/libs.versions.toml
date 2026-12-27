@@ -103,3 +103,6 @@ protobuf-kotlin-lite = { module = "com.google.protobuf:protobuf-kotlin-lite", ve
 protobuf-protoc = { module = "com.google.protobuf:protoc", version.ref = "protobuf-protoc" }
 commons-compress = { module = "org.apache.commons:commons-compress", version.ref = "commons-compress" }
 xz = { module = "org.tukaani:xz", version.ref = "xz" }
+
+apksig = { group = "com.android.tools.build", name = "apksig", version.ref = "agp" }
+apkzlib = { group = "com.android.tools.build", name = "apkzlib", version.ref = "agp" }
