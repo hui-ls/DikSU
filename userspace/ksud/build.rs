@@ -10,6 +10,19 @@ const BOOTSTRAP_OBJECT: &str = "lkm_image_bootstrap.o";
 const PREPARED_BOOTSTRAP_OBJECT: &str = ".lkm_image_bootstrap.o";
 
 fn get_git_version() -> Result<(u32, String), std::io::Error> {
+    if env::var_os("GITHUB_ACTIONS").is_some() {
+        let shallow = Command::new("git")
+            .args(["rev-parse", "--is-shallow-repository"])
+            .output()?;
+        if shallow.stdout.trim_ascii() == b"true"
+            && !Command::new("git")
+                .args(["fetch", "--unshallow"])
+                .status()?
+                .success()
+        {
+            return Err(io::Error::other("Could not fetch the full commit history"));
+        }
+    }
     let output = Command::new("git")
         .args(["rev-list", "--count", "HEAD"])
         .output()?;
@@ -227,14 +240,18 @@ fn main() {
 
     let (code, name) = match get_git_version() {
         Ok((code, name)) => (code, name),
+        Err(error) if env::var_os("GITHUB_ACTIONS").is_some() => {
+            panic!("Cannot determine the release version: {error}");
+        }
         Err(_) => {
             // show warning if git is not installed
             println!("cargo:warning=Failed to get git version, using 0.0.0");
             (0, "0.0.0".to_string())
         }
     };
+    println!("cargo:rerun-if-env-changed=KSU_PACKAGE_NAME");
     if env::var("KSU_PACKAGE_NAME").is_err() {
-        println!("cargo:rustc-env=KSU_PACKAGE_NAME=me.weishu.kernelsu");
+        println!("cargo:rustc-env=KSU_PACKAGE_NAME=me.diksu.kernelsu");
     }
     println!("cargo:rustc-env=VERSION_CODE={code}");
     println!("cargo:rustc-env=VERSION_NAME={name}");
