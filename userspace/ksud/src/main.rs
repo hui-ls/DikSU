@@ -12,6 +12,7 @@
 )]
 
 mod apk_sign;
+mod apkparser;
 mod assets;
 mod boot_patch;
 #[cfg(target_os = "android")]
@@ -62,6 +63,12 @@ mod sulog;
 mod unload;
 #[cfg(target_os = "android")]
 mod utils;
+mod webui;
+mod webui_apps;
+mod webui_files;
+mod webui_keymint;
+mod webui_shell;
+mod webui_spawn;
 
 #[cfg(target_os = "android")]
 #[allow(nonstandard_style, unused, unsafe_op_in_unsafe_fn)]
