@@ -391,6 +391,14 @@ impl core::str::FromStr for PolicyObject {
     }
 }
 
+impl TryFrom<&str> for PolicyObject {
+    type Error = anyhow::Error;
+
+    fn try_from(s: &str) -> Result<Self> {
+        s.parse()
+    }
+}
+
 /// atomic statement, such as: allow domain1 domain2:file1 read;
 /// normal statement would be expand to atomic statement, for example:
 /// allow domain1 domain2:file1 { read write }; would be expand to two atomic statement
